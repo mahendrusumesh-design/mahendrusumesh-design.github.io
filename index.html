@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumesh Mahendru portfolio</title>
+<meta name="claude:search" content="A freelance developer portfolio website for a .NET and React full stack developer. Visitors read the services offered, two case studies with measured results, the tech stack and how to start a project. It looks like a bright studio landing page with an illustrated diagram of a web app talking to an API and a database.">
+<meta name="description" content="Freelance .NET full stack developer: ASP.NET Core APIs, React frontends, SQL Server tuning and healthcare/HIPAA workflows for teams in the US, UK, EU and Australia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f8);--soft:light-dark(#3d5c68,#9fbfca);
+--card:light-dark(#ffffff,#0b3140);--line:light-dark(#b9dbe6,#174a5c);--pink:#ff2e7e;--deep:#06222e;--ice:#dff1f7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700;margin-bottom:12px}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft);max-width:62ch}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:19px;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;padding:10px 4px}
+nav a:hover{color:var(--pink)}
+.links{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:700px){.links a:not(.btn){display:none}}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--pink);color:#fff!important;font-weight:600;text-decoration:none;border:0}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:2px solid var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lede{margin:20px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
+.facts div{font-size:14px;color:var(--soft)}
+.facts strong{display:block;font:700 30px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
+.art{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* services */
+.deep{background:var(--deep);color:var(--ice)}
+.deep .lede{color:#9fbfca}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:32px}
+.svc{background:#0b3140;border:1px solid #174a5c;border-radius:14px;padding:24px}
+.svc p{color:#b8d4dd;margin-top:10px}
+.svc ul{margin:14px 0 0;padding-left:18px;color:#e6f4f8;font-size:15px}
+.svc .tag{display:inline-block;color:var(--pink);font-weight:600;font-size:14px;margin-bottom:10px}
+/* case studies */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;margin-top:32px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.case .meta{color:var(--soft);font-size:14px;margin:6px 0 16px}
+.case ul{padding-left:18px;margin:16px 0 0}
+.case li{margin-bottom:6px}
+.nums{display:flex;gap:24px;flex-wrap:wrap;padding:16px 0;border-block:1px solid var(--line)}
+.nums strong{display:block;font:700 34px/1 "Space Grotesk",sans-serif;color:var(--pink)}
+.nums span{font-size:14px;color:var(--soft)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stack span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px;margin-top:28px}
+.skills h3{font-size:17px;margin-bottom:8px}
+.skills p{color:var(--soft);font-size:15px}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;margin-top:32px;border-top:3px solid var(--pink)}
+.step{padding:20px 20px 0 0}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{color:var(--soft);font-size:15px}
+.step i{display:block;width:14px;height:14px;border-radius:50%;background:var(--pink);margin:-28px 0 18px}
+/* contact */
+.contact{background:var(--pink);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{font-size:18px;margin-top:12px;max-width:52ch}
+.cbox{background:#fff;color:#06222e;border-radius:16px;padding:24px;display:grid;gap:14px}
+.cbox a{font-weight:600;word-break:break-word}
+.cbox small{display:block;color:#3d5c68;font-size:14px}
+.cbox .btn{justify-self:start}
+#copied{font-size:14px;color:#0b5d63;min-height:1.4em}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep);color:#9fbfca;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
+.pulse{animation:p 2.4s ease-in-out infinite}
+@keyframes p{50%{opacity:.35}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>Sumesh Mahendru</b>
+  <div class="links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#process">How I work</a>
+    <a class="btn" href="#contact">Start a project</a>
+  </div>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>.NET and React developer for teams that need it built right, and fast</h1>
+    <p class="lede">I build and fix web applications with ASP.NET Core, React and SQL Server. Healthcare and insurance systems are my specialty: claims, eligibility and HIPAA-safe documents. Working remotely from India with daily overlap for US, UK, EU and Australian teams.</p>
+    <div class="ctas">
+      <a class="btn" href="#contact">Book a free 20-minute call</a>
+      <a class="btn ghost" href="#work">See my work</a>
+    </div>
+    <div class="facts">
+      <div><strong>2.5+ yrs</strong>professional .NET</div>
+      <div><strong>25+</strong>REST APIs shipped</div>
+      <div><strong>200+</strong>production issues resolved</div>
+    </div>
+  </div>
+
+  <svg class="art" viewBox="0 0 560 460" role="img" aria-label="Diagram: a React web app sends requests to an ASP.NET Core API, which queries a SQL Server database">
+    <defs>
+      <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3140"/><stop offset="1" stop-color="#06222e"/></linearGradient>
+      <linearGradient id="db" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2e7e"/><stop offset="1" stop-color="#d81b66"/></linearGradient>
+    </defs>
+    <!-- shadows -->
+    <ellipse cx="200" cy="300" rx="190" ry="14" fill="#06222e" opacity=".12"/>
+    <ellipse cx="455" cy="440" rx="80" ry="10" fill="#06222e" opacity=".14"/>
+    <!-- browser window -->
+    <rect x="16" y="20" width="370" height="270" rx="16" fill="url(#scr)"/>
+    <rect x="16" y="20" width="370" height="40" rx="16" fill="#174a5c"/>
+    <rect x="16" y="44" width="370" height="16" fill="#174a5c"/>
+    <circle cx="40" cy="40" r="6" fill="#ff2e7e"/><circle cx="60" cy="40" r="6" fill="#9fbfca"/><circle cx="80" cy="40" r="6" fill="#9fbfca"/>
+    <rect x="104" y="31" width="200" height="18" rx="9" fill="#0b3140"/>
+    <text x="116" y="44" fill="#9fbfca" font-size="11" font-family="Inter,sans-serif">app.yourclinic.com/claims</text>
+    <!-- dashboard content -->
+    <text x="40" y="92" fill="#e6f4f8" font-size="15" font-weight="700" font-family="Space Grotesk,sans-serif">Claims today</text>
+    <text x="40" y="128" fill="#ff2e7e" font-size="30" font-weight="700" font-family="Space Grotesk,sans-serif">1,284</text>
+    <text x="40" y="146" fill="#9fbfca" font-size="11" font-family="Inter,sans-serif">auto-adjudicated</text>
+    <g fill="#dff1f7">
+      <rect x="200" y="140" width="18" height="30" rx="3" opacity=".5"/>
+      <rect x="226" y="122" width="18" height="48" rx="3" opacity=".6"/>
+      <rect x="252" y="130" width="18" height="40" rx="3" opacity=".7"/>
+      <rect x="278" y="104" width="18" height="66" rx="3" opacity=".8"/>
+      <rect x="304" y="88" width="18" height="82" rx="3" fill="#ff2e7e"/>
+      <rect x="330" y="96" width="18" height="74" rx="3" opacity=".9"/>
+    </g>
+    <g font-family="Inter,sans-serif" font-size="12">
+      <rect x="40" y="190" width="322" height="28" rx="6" fill="#174a5c"/>
+      <text x="52" y="208" fill="#e6f4f8">CLM-20931 · Eligibility verified</text><text x="300" y="208" fill="#7be0b0">Paid</text>
+      <rect x="40" y="224" width="322" height="28" rx="6" fill="#0f3a4b"/>
+      <text x="52" y="242" fill="#e6f4f8">CLM-20932 · Benefit rule check</text><text x="300" y="242" fill="#ffd166">Review</text>
+    </g>
+    <text x="300" y="280" fill="#9fbfca" font-size="11" font-family="Inter,sans-serif">React + TypeScript</text>
+
+    <!-- connector -->
+    <path d="M300 290 C 300 330, 360 320, 380 350" fill="none" stroke="#06222e" stroke-width="3" stroke-dasharray="6 6"/>
+    <circle class="pulse" cx="340" cy="322" r="6" fill="#ff2e7e"/>
+    <text x="196" y="330" fill="#06222e" font-size="12" font-weight="600" font-family="Inter,sans-serif">GET /api/claims  · 120 ms</text>
+
+    <!-- API card -->
+    <rect x="300" y="350" width="150" height="70" rx="14" fill="#06222e"/>
+    <rect x="300" y="350" width="150" height="8" rx="4" fill="#ff2e7e"/>
+    <text x="316" y="382" fill="#e6f4f8" font-size="15" font-weight="700" font-family="Space Grotesk,sans-serif">ASP.NET Core</text>
+    <text x="316" y="402" fill="#9fbfca" font-size="11" font-family="Inter,sans-serif">Web API · JWT · EF Core</text>
+
+    <!-- database -->
+    <path d="M465 368 h0" stroke="#06222e"/>
+    <line x1="450" y1="385" x2="470" y2="385" stroke="#06222e" stroke-width="3"/>
+    <path d="M470 352 v74 a45 13 0 0 0 90 0 v-74" fill="url(#db)"/>
+    <ellipse cx="515" cy="352" rx="45" ry="13" fill="#ff6aa3"/>
+    <path d="M470 378 a45 13 0 0 0 90 0 M470 402 a45 13 0 0 0 90 0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+    <text x="515" y="455" text-anchor="middle" fill="#06222e" font-size="12" font-weight="600" font-family="Inter,sans-serif">SQL Server</text>
+  </svg>
+</div></header>
+
+<section id="services" class="band deep"><div class="wrap">
+  <h2>What I can do for you</h2>
+  <p class="lede">Fixed-price for clear scopes, hourly for ongoing work. Every engagement starts with a written plan, so you know what you get before you pay.</p>
+  <div class="grid" id="svcs"></div>
+</div></section>
+
+<section id="work" class="band"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lede">Two production systems I work on as a developer, and one open-source demo you can run yourself. Client names and data stay private; the numbers are measured results.</p>
+  <div class="cases" id="cases"></div>
+  <p class="note">Code samples and a short screen-share walkthrough are available on request.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Tech stack</h2>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<section id="process" class="band deep"><div class="wrap">
+  <h2>How a project runs</h2>
+  <p class="lede">Clear updates, small deliveries, no surprises. I work 4 to 5 hours overlapping with your business day.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="contact" class="band contact"><div class="wrap">
+  <div>
+    <h2>Have a .NET or React project?</h2>
+    <p>Send me two or three lines about what you need: the app, the problem and your timeline. I reply within 24 hours with questions or a short plan and a quote.</p>
+  </div>
+  <div class="cbox">
+    <div><small>Email</small><a href="mailto:msumesh66@gmail.com">msumesh66@gmail.com</a></div>
+    <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/sumesh-mahendru-60564b238" target="_blank" rel="noopener">linkedin.com/in/sumesh-mahendru-60564b238</a></div>
+    <div><small>Based in</small>Chandigarh, India · IST (UTC+5:30)</div>
+    <button class="btn" id="copy" type="button">Copy email address</button>
+    <div id="copied" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <span>Sumesh Mahendru · .NET full stack developer</span>
+  <span>ASP.NET Core · React · SQL Server</span>
+</div></footer>
+
+<script>
+{
+const svcs=[
+  {tag:"Most requested",t:"ASP.NET Core APIs and backends",p:"New REST APIs or features on your existing .NET system.",li:["Secure JWT auth and roles","Entity Framework / LINQ data layers","Clean, documented endpoints"]},
+  {tag:"Full stack",t:"React + .NET web apps",p:"Dashboards, portals and admin panels built end to end.",li:["React and TypeScript frontends","Responsive, fast pages","Built to hand over to your team"]},
+  {tag:"Quick win",t:"SQL Server performance fixes",p:"Slow pages and reports, found and fixed.",li:["Query and stored procedure tuning","Indexing review","Before/after timings in writing"]},
+  {tag:"Legacy",t:"Maintenance and modernization",p:"Keep older ASP.NET MVC, Web Forms, WinForms or VB.NET apps running, or move them to .NET 8.",li:["Bug fixing and support retainers","Upgrade to modern .NET","Production issue triage"]},
+  {tag:"Domain",t:"Healthcare and insurance workflows",p:"Software that handles sensitive data carefully.",li:["Claims, eligibility, benefit rules","PHI-safe letters and ID cards","HIPAA-aware development"]}
+];
+const cases=[
+  {t:"Healthcare claims processing system",m:"US health insurance · ASP.NET MVC, Web API, WinForms, SQL Server",
+   n:[["~50%","faster SQL queries"],["~10 min","per document batch"],["200+","issues resolved"]],
+   li:["Built claims adjudication, eligibility verification and benefit validation rules for US insurance workflows, in line with HIPAA.","Automated member ID cards and PHI-safe letters with Word templates and mail merge.","Tuned 10+ slow queries and stored procedures."],
+   s:["C#","ASP.NET MVC","Web API","SQL Server","WinForms"]},
+  {t:"Student mental health assessment platform",m:"EdTech / research · ASP.NET Core, React, SQL Server",
+   n:[["~50%","faster assessment turnaround"],["25+","REST APIs"],["up to 30%","faster load and API times"]],
+   li:["Built psychological assessment modules with automated scoring for up to 500 students.","Designed behaviour and emotional-regulation tracking with secure handling of sensitive data.","Reviewed pull requests and mentored junior developers."],
+   s:["ASP.NET Core","React","Entity Framework","LINQ","SQL Server"]},
+  {t:"Open-source demo: claims eligibility and adjudication",m:"Personal project · ASP.NET Core 8, EF Core, SQL Server, React + TypeScript",
+   n:[["10","adjudication rules"],["22","automated tests"],["11","standard reason codes"]],
+   li:["Real-time eligibility and benefits check with a cost estimate, like an X12 270/271.","Instant claim decisions: deductible, copay, coinsurance and out-of-pocket max, with CARC denial codes.","JWT-secured REST API with Swagger, concurrency-safe accumulators and PHI-safe logging."],
+   s:["ASP.NET Core 8","EF Core","SQL Server","React","TypeScript","xUnit","GitHub Actions"],
+   link:"https://github.com/mahendrusumesh-design/claims-eligibility-demo"}
+];
+const skills=[
+  ["Backend","C#, ASP.NET Core, ASP.NET MVC, Web API, REST, JWT, VB.NET, WinForms"],
+  ["Frontend","React, TypeScript, JavaScript, HTML, CSS"],
+  ["Data","SQL Server, stored procedures, query tuning, Entity Framework, LINQ, MySQL, MongoDB"],
+  ["Workflow","Git, Postman, JIRA, Agile/Scrum, code reviews, GitHub Copilot and Claude for faster delivery"]
+];
+const steps=[
+  ["Free call","20 minutes to understand the problem, your stack and deadline."],
+  ["Written plan","Scope, milestones and a fixed quote or hourly estimate."],
+  ["Build in small steps","A working update every few days, with a short Loom or written note."],
+  ["Handover","Clean code in your repo, notes on how it works, and 2 weeks of free fixes."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("svcs").innerHTML=svcs.map(x=>`<div class="svc"><span class="tag">${esc(x.tag)}</span><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><ul>${x.li.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>`).join("");
+document.getElementById("cases").innerHTML=cases.map(c=>`<article class="case"><h3>${esc(c.t)}</h3><div class="meta">${esc(c.m)}</div><div class="nums">${c.n.map(([a,b])=>`<div><strong>${esc(a)}</strong><span>${esc(b)}</span></div>`).join("")}</div><ul>${c.li.map(l=>`<li>${esc(l)}</li>`).join("")}</ul><div class="stack">${c.s.map(s=>`<span>${esc(s)}</span>`).join("")}</div>${c.link?`<p class="note"><a href="${esc(c.link)}" target="_blank" rel="noopener">View the code on GitHub</a></p>`:""}</article>`).join("");
+document.getElementById("skills").innerHTML=skills.map(([a,b])=>`<div><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("");
+document.getElementById("steps").innerHTML=steps.map(([a,b])=>`<div class="step"><i></i><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("");
+const out=document.getElementById("copied");
+document.getElementById("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText("msumesh66@gmail.com");out.textContent="Copied. Paste it into your email app.";}
+  catch(e){out.textContent="Copy didn't work here: the address is msumesh66@gmail.com";}
+});
+}
+</script>
+</body>
+</html>
